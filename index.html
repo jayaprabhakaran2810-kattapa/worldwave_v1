@@ -207,10 +207,11 @@
     <aside id="player" aria-label="Radio player" hidden>
       <div class="now">
         <div id="nowart" class="art">◉</div>
-        <div>
+        <div class="nowinfo">
           <strong id="nowname"></strong>
           <div id="nowmeta" class="small"></div>
         </div>
+        <div id="playstatus" role="status" aria-busy="false"></div>
       </div>
       <div class="transport">
         <button id="prev" aria-label="Previous station">|◀</button>
@@ -219,7 +220,6 @@
         <button id="podcastforward" aria-label="Forward 30 seconds" hidden>30 ↷</button>
         <button id="next" aria-label="Next station">▶|</button>
         <button id="savecurrent" aria-label="Save favourite">♡</button>
-        <button id="stop" aria-label="Close player">×</button>
       </div>
       <label class="volume">
         ◖
@@ -243,7 +243,6 @@
           </select>
         </label>
       </div>
-      <div id="playstatus" role="status" aria-busy="false"></div>
     </aside>
     <footer>Created by <strong class="creator-name"><span class="creator-name__sr">Jeyondesign</span><span class="scramble-visual creator-name__visual" aria-hidden="true">Jeyondesign</span></strong> for fun and ad-free entertainment ❤️</footer>
     <audio id="audio" preload="none"></audio>

@@ -145,7 +145,6 @@ audio.ontimeupdate=()=>{if(podcastPlayback){savePodcastPosition();updatePodcastP
 audio.onended=()=>{if(podcastPlayback){savePodcastPosition(true);if(podcastPlayback.index+1<podcastPlayback.episodes.length)stepPodcastEpisode(1);else $('playstatus').textContent='Episode finished.'}};
 $('play').onclick=()=>{if(podcastPlayback){togglePodcastPlayback();return}if(!current)return;if(audio.paused){if(stationPlaybackFailed){playStation(current,[current]);return}const station=current,token=attempt;setPlayLoading(true);watchPlayback(station,token);audio.play().catch(error=>{if(token!==attempt)return;if(error.name==='NotAllowedError'){clearPlaybackCheck();setPlayLoading(false);$('playstatus').textContent='Press play to start listening.'}else discardUnavailableStation(station,token)})}else{setPlayLoading(false);audio.pause()}};
 $('savecurrent').onclick=()=>podcastPlayback?togglePodcastFavorite(podcastPlayback.podcast):current&&toggleFavorite(current);
-$('stop').onclick=()=>{setPlayLoading(false);attempt++;podcastPlaybackRequest++;if(podcastPlayback)savePodcastPosition(true);podcastPlayback=null;current=null;stationPlaybackFailed=false;clearPlaybackCheck();clearPodcastCheck();clearAudio();if(navigator.mediaSession){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}$('player').hidden=true;render()};
 function step(n){if(podcastPlayback){stepPodcastEpisode(n);return}if(!current||!queue.length)return;const i=queue.findIndex(s=>s.stationuuid===current.stationuuid);playStation(queue[(i+n+queue.length)%queue.length],queue)}
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 async function languages(){const el=$('language');const defaults=['English','Tamil','Hindi','Kannada','Malayalam','Telugu','Bengali','Urdu','French','Spanish','Arabic','Japanese','Chinese','German','Russian','Portuguese','Italian','Korean'];let names=defaults;try{const data=await api('languages?hidebroken=true');names=[...defaults,...data.filter(x=>x.name).map(x=>x.name)]}catch{}const set=new Map(names.map(n=>[n.toLowerCase(),n]));if(language&&!set.has(language))set.set(language,language);for(const [key,name] of [...set].sort((a,b)=>a[0].localeCompare(b[0]))){const o=document.createElement('option');o.value=key;o.textContent=name.charAt(0).toUpperCase()+name.slice(1);el.append(o)}el.value=language;el.onchange=()=>{language=el.value;store('worldwave-language',language);refresh()}}
@@ -362,8 +361,6 @@ canvas.addEventListener('pointerleave',event=>{if(!drag&&!mapTooltip.contains(ev
 mapTooltip.addEventListener('pointerleave',event=>{if(!canvas.contains(event.relatedTarget))hideMapTooltip()});
 const startPlayback=playStation;
 playStation=(station,list)=>{const playback=startPlayback(station,list);draw();return playback};
-const stopPlayback=$('stop').onclick;
-$('stop').onclick=event=>{stopPlayback(event);draw()};
 let country=read('worldwave-country','India');
 const countryChips=$('countrychips'),countrySearch=$('countrysearch'),countrySelection=$('countryselection'),countryFilterStatus=$('countryfilterstatus');
 let countryRecords=[],countryLoadError=false;
