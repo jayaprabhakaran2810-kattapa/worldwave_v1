@@ -27,6 +27,7 @@ For the radio app, run `python3 -m http.server 8000` in this folder and open htt
 ## Radio station map snapshot
 
 - The globe loads a small, checked-in station overview first, then fetches geographic tiles as users zoom. The `/api/radio-directory` Vercel function is a same-origin, read-only proxy for station searches and directory metadata; the browser can fall back to Radio Browser mirrors if the proxy is unavailable.
+- Globe zoom supports a close-up calibrated to approximately 20 km of visible area vertically; the maximum adjusts to the responsive canvas aspect ratio.
 - To refresh the checked-in station data, run `node scripts/build-station-map.mjs` from the repository root and commit `station-map/`. The script stores station metadata and stream URLs only; it does not download audio. Keep older version directories so existing deployments can finish requests against their previous overview.
 
 ## Notes
