@@ -56,5 +56,8 @@ header>.language{grid-column:2;grid-row:1}
 header>nav{grid-column:1/-1;grid-row:2;width:100%;overflow-x:auto;scrollbar-width:none}
 header>nav::-webkit-scrollbar{display:none}
 body.podcast-page header{position:static}
-.globe-stat,#globenote{display:none}
+.globe-stat,.globe-instructions,.boundarynote,#globenote{display:none}
 @media(max-width:900px){header{gap:4px 10px}}
+#mapretry{font-size:0;min-width:40px}
+#mapretry::before{content:"↻";font-size:18px}
+.creator-name{font-size:1.7em;color:var(--text);font-weight:700}
