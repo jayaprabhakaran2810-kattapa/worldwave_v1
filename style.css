@@ -7,3 +7,18 @@
 @media(max-width:600px){.globecontrols button{min-width:44px;min-height:44px}}
 .boundarynote{position:absolute;top:14px;left:18px;z-index:2;max-width:min(320px,70%);padding:4px 8px;border:1px solid #ffffff17;border-radius:8px;background:#101614b8;color:var(--muted);font-size:10px;line-height:1.35;pointer-events:none}
 @media(max-width:600px){#hero{min-height:75vh;min-height:75svh;grid-template-rows:auto minmax(0,1fr)}.globearea{min-height:0}}
+body{font-family:"DM Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,.brand{font-family:"Raleway",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:800}
+h2{font-family:"Raleway",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:700}
+button{font-weight:600}
+#podcastsection{scroll-margin-top:120px}
+#podcastdetails{margin-top:24px;padding-top:8px;border-top:1px solid var(--line)}
+#podcastdescription{max-width:80ch}
+.podcast-card .details small:last-child,.podcast-episode .details small:last-child{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.podcast-episode .details strong{white-space:normal}
+#podcastcontrols{display:flex;align-items:center;gap:14px;flex-basis:100%}
+#podcastcontrols label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+#podcastcontrols .podcastseek{flex:1;min-width:170px}
+#podcastseek{width:100%}
+#podcastspeed,#podcasttimer{max-width:100px;padding:4px 6px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:600px){#podcastcontrols{flex-wrap:wrap;gap:8px}#podcastcontrols .podcastseek{flex-basis:100%}}

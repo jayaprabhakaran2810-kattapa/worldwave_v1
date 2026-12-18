@@ -1,10 +1,10 @@
 # Worldwave
 
-A responsive, ad-free internet radio browser. Plain HTML/CSS/JavaScript, no build step, API keys, accounts, or server required. Includes an interactive canvas globe with public-domain Natural Earth land data, live Radio Browser directory search, browser geolocation, mood matching, language and country filters, most-clicked stations and device-local favourites. Mood matching checks station tags and ranks exact tag matches first. HLS.js is loaded from jsDelivr for HLS streams where native support is absent.
+A responsive, ad-free internet radio browser with podcast discovery and RSS playback. The radio app is plain HTML/CSS/JavaScript with no build step or API keys. It includes an interactive canvas globe with public-domain Natural Earth land data, live Radio Browser directory search, browser geolocation, mood matching, language and country filters, most-clicked stations and device-local favourites. Mood matching checks station tags and ranks exact tag matches first. Podcast search and secure RSS/Atom feed retrieval use Vercel serverless functions. HLS.js is loaded from jsDelivr for HLS streams where native support is absent.
 
 ## Run locally
 
-`python3 -m http.server 8000` in this folder, then open http://localhost:8000. Do not open index.html directly as a file; local fetch needs HTTP. Geolocation generally requires localhost or HTTPS.
+For the radio app, run `python3 -m http.server 8000` in this folder and open http://localhost:8000. Do not open index.html directly as a file; local fetch needs HTTP. Geolocation generally requires localhost or HTTPS. Podcast API routes are Vercel serverless functions and are not served by Python's static server; use Vercel's local development server or a deployed Vercel project to test podcast search and feeds.
 
 ## Deploy to GitHub and Vercel
 
@@ -15,14 +15,22 @@ A responsive, ad-free internet radio browser. Plain HTML/CSS/JavaScript, no buil
 5. Select Framework Preset Other. Leave Build Command blank. The checked-in `vercel.json` pins the output directory to the repository root (`.`), where `index.html` lives. Set Vercel's Root Directory to the repository root as well. No environment variables required.
 6. Deploy. Subsequent commits automatically deploy when Git integration is configured.
 
+## Podcast search and feeds
+
+- On Vercel, the keyless Apple Podcasts Search and gPodder providers are enabled by default. Search results combine available providers and show which are unavailable.
+- Optional providers can be enabled in the Vercel project environment settings: set `PODCAST_INDEX_API_KEY` and `PODCAST_INDEX_API_SECRET` for Podcast Index, or `LISTEN_NOTES_API_KEY` for Listen Notes. Keep credentials server-side; never add them to browser code. Redeploy after changing environment variables.
+- Search discovers podcast listings, not a complete searchable index of every episode, transcript, host, or guest. Provider coverage and metadata vary. Spotify, Taddy, Podchaser, and Podsearch integrations are not included.
+- A listing needs a public RSS/Atom feed with a playable enclosure to play episodes. Users can also add a public feed URL directly. Feed retrieval is limited to 3 MB, 100 playable episodes, and public HTTP(S) hosts; local/private hosts and feeds with unsupported XML declarations are rejected. Playback uses the publisher's enclosure URL directly, not Apple preview audio. Publisher outages, browser autoplay rules, CORS, or unsupported stream formats may still prevent playback.
+- Podcast favorites, listening history, and saved positions are stored only in the current browser. No user account or cloud sync is provided.
+
 ## Notes
 
-- API: https://docs.radio-browser.info/ . Directory mirrors are tried in sequence. Rankings use directory clicks in the last 24 hours, not measured global listening audience. Mood results use broadcaster-submitted tags, which can still be inaccurate; selecting a mood attempts to play its top tag match.
-- Globe includes stations returned with coordinates; overlapping markers are grouped visually and the most popular is selectable. Search also includes stations with no coordinates. Nearby lists up to 15 geolocated stations sorted by straight-line distance, independent of the country filter. Location is used in the browser only, not sent to the API by this app.
+- API: https://docs.radio-browser.info/ . Directory mirrors are tried in sequence. Rankings use directory clicks in the last 24 hours, not measured global listening audience. Mood presets are Happy, Love, Focus, Sleep, Workout, Party, Podcast, and News, matched against broadcaster-submitted tags that can be inaccurate. Sleep prioritizes sleep, relaxation, ambient, meditation, delta-wave, and nature tags; it does not guarantee a sleep effect. Selecting a mood attempts to play its top tag match.
+- Globe includes only directory-confirmed working stations with coordinates; overlapping markers are grouped visually and the most popular is selectable. A station that fails during playback is removed from the current session's map and results. Search also includes stations with no coordinates. “Play nearby” estimates location using ipwho.is (your public IP is sent to that service; VPNs can affect accuracy), then asks for browser location only if the estimate fails; it lists up to 15 closest geolocated stations and attempts to play the nearest. Browser location is used in this app only, not sent to the API.
 - Hover over a globe marker to see the station name, broadcast frequency when listed, location, and stream codec/bitrate. Use the tooltip's Play button to play that exact station; the active station is highlighted in red. Radio Browser has no separate AM/FM-frequency field.
 - Globe borders appear progressively as you zoom: country borders first, then state/province borders, and county/district boundaries for the selected country at close zoom. Country and state lines are [Natural Earth](https://www.naturalearthdata.com/) data (public domain); detailed boundaries load on demand from [geoBoundaries](https://www.geoboundaries.org/), whose coverage and source license vary by country.
 - A small Sun and procedurally shaded Moon use approximate current ephemerides outside the globe; their positions follow the existing camera and zoom without changing the Earth rendering.
-- Playback connects directly to broadcaster URLs. HTTP streams are attempted using HTTPS on secure deployments; incompatible, restricted or offline streams may fail. No proxy or restriction bypass is included. Some stations use CORS-restricted HLS streams. Browser autoplay policies may require pressing Play.
+- Playback connects directly to broadcaster URLs. HTTP streams are attempted using HTTPS on secure deployments; incompatible, restricted or offline streams may fail and are hidden after a playback failure. No proxy or restriction bypass is included. Some stations use CORS-restricted HLS streams. Browser autoplay policies may require pressing Play.
 - Directory coverage is not exhaustive. AM/FM stations without internet streams cannot play. Public directory inclusion is not a guarantee of redistribution rights. Review station terms and applicable rights before launching publicly; logos are loaded from station-provided HTTPS URLs. No advertising inserted by this app; stations may broadcast their own ads.
 - Favourites, language, and country preferences are stored in localStorage on the current browser. Country filters are searchable horizontal chips, with India and USA pinned first; the country filter defaults to India unless changed. Language remains a dropdown. No cloud sync.
 - Mood artwork is original inline vector art, not generated raster images. Map land data: Natural Earth (public domain), simplified to points.
