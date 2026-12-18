@@ -26,14 +26,22 @@
           <option value="">Any language</option>
         </select>
       </label>
-      <label class="language">
-        <span>⌖</span>
-        <select id="country" aria-label="Filter stations by country">
-          <option value="">All countries</option>
-        </select>
-      </label>
     </header>
     <main>
+      <section class="countryfilter" aria-label="Filter stations by country">
+        <div class="countryfilter-head">
+          <div>
+            <div class="eyebrow">COUNTRY</div>
+            <p id="countryselection" class="countryselection">Showing stations from India</p>
+          </div>
+          <label class="countrysearch">
+            <span aria-hidden="true">⌕</span>
+            <input id="countrysearch" type="search" placeholder="Search countries" aria-label="Search countries" autocomplete="off">
+          </label>
+        </div>
+        <div id="countrychips" class="countrychips" role="group" aria-label="Country filters"></div>
+        <p id="countryfilterstatus" class="countryfilterstatus" role="status">Loading country filters…</p>
+      </section>
       <div class="searchrow">
         <button id="back" aria-label="Back" hidden>←</button>
         <form id="searchform">
