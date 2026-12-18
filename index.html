@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101614">
+    <meta name="theme-color" content="#0E1513">
     <title>Worldwave — Global radio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Raleway:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -14,8 +15,9 @@
   </head>
   <body>
     <header>
-      <a class="brand" href="#explore">
-        <span class="mark">◉</span> worldwave<span class="period">.</span>
+      <a class="brand" href="#explore" aria-label="Worldwave home">
+        <img class="brand-icon" src="/worldwave-icon.svg" alt="">
+        <span class="brand-word"><span class="scramble-visual brand-word__visual" aria-hidden="true">worldwave</span><span class="period" aria-hidden="true">.</span></span>
       </a>
       <nav aria-label="Main navigation">
         <button data-page="explore" class="active">Explore</button>
@@ -243,7 +245,7 @@
       </div>
       <div id="playstatus" role="status" aria-busy="false"></div>
     </aside>
-    <footer>Created by <strong class="creator-name"><span class="creator-name__sr">Jeyondesign</span><span class="creator-name__visual" aria-hidden="true">Jeyondesign</span></strong> for fun and ad-free entertainment ❤️</footer>
+    <footer>Created by <strong class="creator-name"><span class="creator-name__sr">Jeyondesign</span><span class="scramble-visual creator-name__visual" aria-hidden="true">Jeyondesign</span></strong> for fun and ad-free entertainment ❤️</footer>
     <audio id="audio" preload="none"></audio>
   </body>
 </html>
