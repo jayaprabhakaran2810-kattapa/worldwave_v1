@@ -13,7 +13,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
     <script type="module" src="app.js"></script>
   </head>
-  <body>
+  <body class="explore-page">
     <header>
       <a class="brand" href="#explore" aria-label="Worldwave home">
         <img class="brand-icon" src="/worldwave-icon.svg" alt="">
@@ -208,7 +208,7 @@
       <div class="now">
         <div id="nowart" class="art">◉</div>
         <div class="nowinfo">
-          <strong id="nowname"></strong>
+          <strong id="nowname" class="player-title"><span class="player-title__track"><span class="player-title__copy"></span><span class="player-title__copy" aria-hidden="true"></span></span></strong>
           <div id="nowmeta" class="small"></div>
         </div>
         <div id="playstatus" role="status" aria-busy="false"></div>

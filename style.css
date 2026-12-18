@@ -58,6 +58,26 @@ button{font-weight:600}
 #mapretry{position:absolute;z-index:3;left:14px;bottom:57px;padding:7px 11px;font-size:12px}
 @media(max-width:600px){#mapretry{min-height:44px} .maptooltip{backdrop-filter:none} header,#player{backdrop-filter:none}}
 @media(max-width:600px){#hero .globearea{width:min(90vw,100%);align-self:center}}
+.player-title__copy+.player-title__copy{display:none}
+@keyframes mobile-player-marquee{to{transform:translateX(calc(-50% - 16px))}}
+@media(max-width:600px){
+ #player{flex-wrap:nowrap;align-items:center;gap:8px;padding:4px 10px}
+ #player .now{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;flex:1 1 0;width:0;min-width:0;gap:0}
+ #player .now>.art{display:none}
+ #player .nowinfo{grid-column:1;grid-row:1;width:100%;min-width:0}
+ #player #nowname{width:100%;font-size:14px;line-height:1.2;text-overflow:clip}
+ #player .player-title__track{display:inline-flex;column-gap:32px;width:max-content;white-space:nowrap;animation:none}
+ #player .player-title__copy{display:block;flex:none}
+ #player .player-title.has-overflow .player-title__track{animation:mobile-player-marquee 12s linear infinite}
+ #player .player-title.has-overflow .player-title__copy+.player-title__copy{display:block}
+ #player #nowmeta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;line-height:1.2}
+ #player #playstatus{grid-column:1;grid-row:2;width:auto;max-width:100%;min-width:0;font-size:11px;line-height:1.2}
+ #player .transport{flex:0 0 auto;min-width:0;gap:4px;overflow:visible}
+ #player .transport button{min-width:44px;min-height:44px;padding:8px 9px}
+ #player .volume{display:none}
+}
+@media(prefers-reduced-motion:reduce){#player .player-title.has-overflow .player-title__track{animation:none}}
+@media(max-width:600px){body.explore-page #moodsection,body.explore-page #results{display:none}}
 
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 24px}
 header>.brand{grid-column:1;grid-row:1}
