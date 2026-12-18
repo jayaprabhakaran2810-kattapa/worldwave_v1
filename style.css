@@ -78,6 +78,7 @@ button{font-weight:600}
 }
 @media(prefers-reduced-motion:reduce){#player .player-title.has-overflow .player-title__track{animation:none}}
 @media(max-width:600px){body.explore-page #moodsection,body.explore-page #results{display:none}}
+@media(max-width:600px){body.explore-page main{display:flex;flex-direction:column}body.explore-page #hero{order:1}body.explore-page .countryfilter{order:2}}
 
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 24px}
 header>.brand{grid-column:1;grid-row:1}
