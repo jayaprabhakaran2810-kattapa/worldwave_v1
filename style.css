@@ -61,3 +61,4 @@ body.podcast-page header{position:static}
 #mapretry{font-size:0;min-width:40px}
 #mapretry::before{content:"↻";font-size:18px}
 .creator-name{font-size:1.7em;color:var(--text);font-weight:700}
+#podcastsearchform>span,.countrysearch>span{font-size:32px;line-height:1;flex:none}
