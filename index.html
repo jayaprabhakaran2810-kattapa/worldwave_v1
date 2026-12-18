@@ -60,10 +60,12 @@
         </div>
         <div class="globearea">
           <canvas id="globe" aria-label="Interactive radio globe" tabindex="0"></canvas>
-          <div id="maptooltip" class="maptooltip" role="tooltip" hidden>
+          <div id="maptooltip" class="maptooltip" role="group" aria-label="Station information" hidden>
             <strong data-tooltip-name></strong>
             <span data-tooltip-frequency></span>
             <span data-tooltip-meta></span>
+            <span data-tooltip-stream></span>
+            <button type="button" class="tooltip-play" data-tooltip-play>▶ Play station</button>
           </div>
           <div class="globecontrols">
             <button id="minus" aria-label="Zoom out">−</button>
