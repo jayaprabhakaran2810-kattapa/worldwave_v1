@@ -24,6 +24,11 @@ For the radio app, run `python3 -m http.server 8000` in this folder and open htt
 - A listing needs a public RSS/Atom feed with a playable enclosure to play episodes. Users can also add a public feed URL directly. Feed retrieval is limited to 3 MB, 100 playable episodes, and public HTTP(S) hosts; local/private hosts and feeds with unsupported XML declarations are rejected. Playback uses the publisher's enclosure URL directly, not Apple preview audio. Publisher outages, browser autoplay rules, CORS, or unsupported stream formats may still prevent playback.
 - Podcast favorites, listening history, and saved positions are stored only in the current browser. No user account or cloud sync is provided.
 
+## Radio station map snapshot
+
+- The globe loads a small, checked-in station overview first, then fetches geographic tiles as users zoom. The `/api/radio-directory` Vercel function is a same-origin, read-only proxy for station searches and directory metadata; the browser can fall back to Radio Browser mirrors if the proxy is unavailable.
+- To refresh the checked-in station data, run `node scripts/build-station-map.mjs` from the repository root and commit `station-map/`. The script stores station metadata and stream URLs only; it does not download audio. Keep older version directories so existing deployments can finish requests against their previous overview.
+
 ## Notes
 
 - API: https://docs.radio-browser.info/ . Directory mirrors are tried in sequence. Rankings use directory clicks in the last 24 hours, not measured global listening audience. Mood presets are Happy, Love, Focus, Sleep, Workout, Party, Podcast, and News, matched against broadcaster-submitted tags that can be inaccurate. Sleep prioritizes sleep, relaxation, ambient, meditation, delta-wave, and nature tags; it does not guarantee a sleep effect. Selecting a mood attempts to play its top tag match.

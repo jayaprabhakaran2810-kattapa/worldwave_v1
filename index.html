@@ -58,6 +58,18 @@
           <input id="podcastsearch" type="search" placeholder="Search podcast titles, hosts or topics" aria-label="Search podcasts" autocomplete="off">
           <button type="submit">Search</button>
         </form>
+        <div class="podcast-filters" aria-label="Podcast search filters">
+          <label>Country
+            <select id="podcastcountryfilter" aria-label="Filter podcasts by country">
+              <option value="">All countries</option>
+            </select>
+          </label>
+          <label>Language
+            <select id="podcastlanguagefilter" aria-label="Filter podcasts by language">
+              <option value="">Any language</option>
+            </select>
+          </label>
+        </div>
         <form id="podcastfeedform" class="searchrow">
           <span aria-hidden="true">＋</span>
           <input id="podcastfeedurl" type="url" placeholder="Add a public RSS feed URL" aria-label="Podcast RSS feed URL">
@@ -65,6 +77,7 @@
         </form>
         <div class="eyebrow">BROWSE CATEGORIES</div>
         <div id="podcastcategories" class="countrychips" role="group" aria-label="Podcast categories"></div>
+        <button id="podcastcategoriesmore" class="podcast-categories-more" type="button" hidden>Show more categories</button>
         <section id="podcastfeatured" aria-labelledby="podcastfeaturedtitle">
           <div class="sectionhead">
             <div>
@@ -88,23 +101,39 @@
             <p id="featuredai-status" class="small" role="status">Finding public podcast feeds…</p>
             <div id="featuredai" class="stations"></div>
           </section>
+          <section class="featured-podcast-topic">
+            <h3>News &amp; current affairs</h3>
+            <p id="featurednewsstatus" class="small" role="status">Finding public podcast feeds…</p>
+            <div id="featurednews" class="stations"></div>
+          </section>
+          <section class="featured-podcast-topic">
+            <h3>Science &amp; technology</h3>
+            <p id="featuredscience-status" class="small" role="status">Finding public podcast feeds…</p>
+            <div id="featuredscience" class="stations"></div>
+          </section>
+          <section class="featured-podcast-topic">
+            <h3>Health &amp; wellness</h3>
+            <p id="featuredwellnessstatus" class="small" role="status">Finding public podcast feeds…</p>
+            <div id="featuredwellness" class="stations"></div>
+          </section>
         </section>
         <p id="podcaststatus" role="status">Search real podcasts from enabled public directories.</p>
         <div id="podcastproviders" class="small"></div>
         <div id="podcastresults" class="stations"></div>
         <button id="podcastmore" hidden>Load more</button>
-        <section id="podcastdetails" hidden>
+        <dialog id="podcastdetails" class="podcast-dialog" aria-labelledby="podcastdetailtitle" hidden>
           <div class="sectionhead">
             <div>
               <div class="eyebrow">PODCAST EPISODES</div>
               <h2 id="podcastdetailtitle"></h2>
               <p id="podcastdetailmeta"></p>
             </div>
-            <button id="podcastdetailback" type="button">← Back to podcasts</button>
+            <button id="podcastdetailback" type="button">Close ×</button>
           </div>
           <p id="podcastdescription"></p>
+          <p id="podcastdetailsstatus" class="small" role="status">Loading episodes…</p>
           <div id="podcastepisodes" class="stations"></div>
-        </section>
+        </dialog>
       </section>
       <section id="hero">
         <div class="intro">
@@ -113,11 +142,12 @@
           <p>Spin the globe. Find a frequency. Hear the world in its own voice.</p>
         </div>
         <div class="globearea">
-          <div class="globe-stat" aria-label="Mapped radio stations">
+          <div class="globe-stat" aria-label="Loaded mapped radio stations">
             <strong id="stationcount">—</strong>
-            <span>mapped stations</span>
+            <span>stations loaded</span>
           </div>
           <p class="globe-instructions small">Drag to rotate · Scroll or pinch to zoom · Tap a glowing station to tune in</p>
+          <canvas id="globe-map" aria-hidden="true"></canvas>
           <canvas id="globe" aria-label="Interactive radio globe" tabindex="0"></canvas>
           <div id="maptooltip" class="maptooltip" role="group" aria-label="Station information" hidden>
             <strong data-tooltip-name></strong>
@@ -132,7 +162,8 @@
             <button id="reset" aria-label="Reset globe">↺</button>
           </div>
           <div id="boundarynote" class="boundarynote" role="status">Zoom in to reveal country, state, and district borders</div>
-          <div id="globenote" class="mapnote">Connecting to global radio…</div>
+          <div id="globenote" class="mapnote" role="status">Connecting to global radio…</div>
+          <button id="mapretry" type="button" hidden>Retry map</button>
         </div>
       </section>
       <section id="moodsection">

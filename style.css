@@ -24,6 +24,7 @@ button{font-weight:600}
 @media(max-width:600px){#podcastcontrols{flex-wrap:wrap;gap:8px}#podcastcontrols .podcastseek{flex-basis:100%}}
 @media(max-width:600px){#hero{min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 75vh;grid-template-rows:auto 75svh}.globearea{width:min(90vw,100%);height:75vh;height:75svh;min-height:0;justify-self:center}}
 #podcastfeatured{margin-top:28px}
+#podcastcategories.expanded{flex-wrap:wrap;overflow:visible}
 .featured-podcast-topic{margin-top:24px}
 .featured-podcast-topic h3{margin:0 0 10px;font-size:18px;letter-spacing:-.3px}
 .featured-podcast-topic .small{margin:0 0 10px}
@@ -41,3 +42,10 @@ button{font-weight:600}
 .maptooltip{z-index:3;pointer-events:auto}
 @media(max-width:900px){#hero{gap:16px}}
 @media(max-width:600px){#hero{gap:14px}#hero .intro h1{font-size:clamp(30px,8.5vw,44px);margin:8px 0 6px}#hero .intro>p{font-size:14px}#hero .globearea{height:75vh;height:75svh;min-height:0;border-radius:20px}.globe-stat{top:12px;left:14px}.globe-instructions{top:42px;left:14px;max-width:58%}.boundarynote{top:12px;right:12px;max-width:38%}.mapnote{left:14px;bottom:15px;max-width:calc(100% - 135px)}.globecontrols{right:12px;bottom:10px}}
+.podcast-filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}.podcast-filters label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.podcast-filters select{max-width:min(240px,55vw);padding:8px 30px 8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.podcast-categories-more{margin:8px 0 0;padding:7px 12px;font-size:13px;box-shadow:none}.podcast-dialog{width:min(920px,calc(100vw - 28px));max-width:920px;max-height:min(88vh,900px);margin:auto;padding:24px;border:1px solid #ffffff2b;border-radius:20px;background:var(--bg);color:var(--text);box-shadow:0 24px 80px #0009;overflow:hidden}.podcast-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}.podcast-dialog .sectionhead{align-items:flex-start;margin:0 0 16px}.podcast-dialog #podcastdetailback{flex:none}.podcast-dialog #podcastdescription{max-width:80ch}.podcast-dialog #podcastepisodes{max-height:min(62vh,620px);grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto;padding:2px 6px 6px 0}.podcast-dialog #podcastepisodes .podcast-episode{align-items:flex-start}.podcast-dialog[open]{display:block}@media(max-width:600px){.podcast-filters{gap:8px}.podcast-filters label{justify-content:space-between;width:100%}.podcast-filters select{flex:1;max-width:none}.podcast-dialog{width:calc(100vw - 20px);max-height:90vh;padding:16px;border-radius:16px}.podcast-dialog .sectionhead{gap:10px}.podcast-dialog h2{font-size:21px}.podcast-dialog #podcastepisodes{max-height:62vh;grid-template-columns:minmax(0,1fr)}}
+
+/* Worldwave mobile performance: independent geography and station layers. */
+#globe-map{z-index:0;pointer-events:none;touch-action:auto}
+#globe{z-index:1;background:transparent;touch-action:none}
+#mapretry{position:absolute;z-index:3;left:14px;bottom:57px;padding:7px 11px;font-size:12px}
+@media(max-width:600px){#mapretry{min-height:44px} .maptooltip{backdrop-filter:none} header,#player{backdrop-filter:none}}
