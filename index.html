@@ -46,19 +46,6 @@
         <div id="countrychips" class="countrychips" role="group" aria-label="Country filters"></div>
         <p id="countryfilterstatus" class="countryfilterstatus" role="status">Loading country filters…</p>
       </section>
-      <div id="radiosearch" class="searchrow">
-        <button id="back" aria-label="Back" hidden>←</button>
-        <form id="searchform">
-          <span>⌕</span>
-          <input
-            id="search"
-            placeholder="Search stations, countries, languages or genres"
-            aria-label="Search radio"
-          >
-          <button type="submit">Search</button>
-        </form>
-        <button id="nearby" class="accent">▶ Play nearby</button>
-      </div>
       <section id="podcastsection" hidden>
         <div class="sectionhead">
           <div>
@@ -78,6 +65,30 @@
         </form>
         <div class="eyebrow">BROWSE CATEGORIES</div>
         <div id="podcastcategories" class="countrychips" role="group" aria-label="Podcast categories"></div>
+        <section id="podcastfeatured" aria-labelledby="podcastfeaturedtitle">
+          <div class="sectionhead">
+            <div>
+              <div class="eyebrow">PUBLIC RSS PICKS</div>
+              <h2 id="podcastfeaturedtitle">Free podcasts to explore</h2>
+              <p class="small">Shows with playable full episodes in public RSS feeds. Availability is controlled by publishers.</p>
+            </div>
+          </div>
+          <section class="featured-podcast-topic">
+            <h3>Personal development</h3>
+            <p id="featuredpersonalstatus" class="small" role="status">Finding public podcast feeds…</p>
+            <div id="featuredpersonal" class="stations"></div>
+          </section>
+          <section class="featured-podcast-topic">
+            <h3>Business &amp; decision-making</h3>
+            <p id="featuredbusinessstatus" class="small" role="status">Finding public podcast feeds…</p>
+            <div id="featuredbusiness" class="stations"></div>
+          </section>
+          <section class="featured-podcast-topic">
+            <h3>AI discussions</h3>
+            <p id="featuredai-status" class="small" role="status">Finding public podcast feeds…</p>
+            <div id="featuredai" class="stations"></div>
+          </section>
+        </section>
         <p id="podcaststatus" role="status">Search real podcasts from enabled public directories.</p>
         <div id="podcastproviders" class="small"></div>
         <div id="podcastresults" class="stations"></div>
@@ -98,15 +109,15 @@
       <section id="hero">
         <div class="intro">
           <div class="eyebrow"><i></i> THE WORLD, LIVE</div>
-          <h1>Everywhere.<br><em>On air.</em></h1>
+          <h1>Everywhere. <em>On air.</em></h1>
           <p>Spin the globe. Find a frequency. Hear the world in its own voice.</p>
-          <div class="stat">
+        </div>
+        <div class="globearea">
+          <div class="globe-stat" aria-label="Mapped radio stations">
             <strong id="stationcount">—</strong>
             <span>mapped stations</span>
           </div>
-          <p class="small">Drag to rotate · Scroll or pinch to zoom · Tap a glowing station to tune in</p>
-        </div>
-        <div class="globearea">
+          <p class="globe-instructions small">Drag to rotate · Scroll or pinch to zoom · Tap a glowing station to tune in</p>
           <canvas id="globe" aria-label="Interactive radio globe" tabindex="0"></canvas>
           <div id="maptooltip" class="maptooltip" role="group" aria-label="Station information" hidden>
             <strong data-tooltip-name></strong>
@@ -193,10 +204,7 @@
       </div>
       <div id="playstatus" role="status" aria-busy="false"></div>
     </aside>
-    <footer>
-      Worldwave · Live streams from independent broadcasters · Directory by
-      <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>
-    </footer>
+    <footer>Created by Jeyondesign for fun and ad-free entertainment ❤️</footer>
     <audio id="audio" preload="none"></audio>
   </body>
 </html>
