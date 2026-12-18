@@ -12,7 +12,7 @@ A responsive, ad-free internet radio browser. Plain HTML/CSS/JavaScript, no buil
 2. Upload the contents of this folder to its root (not the enclosing folder or ZIP).
 3. Commit to the main branch.
 4. In Vercel, choose Add New > Project and import the GitHub repository.
-5. Select Framework Preset Other. Leave Build Command blank and use the repository root as the output directory (or leave default). No environment variables required.
+5. Select Framework Preset Other. Leave Build Command blank. The checked-in `vercel.json` pins the output directory to the repository root (`.`), where `index.html` lives. Set Vercel's Root Directory to the repository root as well. No environment variables required.
 6. Deploy. Subsequent commits automatically deploy when Git integration is configured.
 
 ## Notes
