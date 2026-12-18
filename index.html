@@ -19,7 +19,7 @@
       </a>
       <nav aria-label="Main navigation">
         <button data-page="explore" class="active">Explore</button>
-        <button data-page="mood">Vibe</button>
+        <button data-page="mood">Vibes</button>
         <button data-page="top">Top</button>
         <button data-page="podcasts">Podcasts</button>
         <button data-page="favorites">♡ Favourites</button>
@@ -32,17 +32,25 @@
       </label>
     </header>
     <main>
-      <section class="countryfilter" aria-label="Filter stations by country">
+      <section class="countryfilter" aria-label="Search stations by country or radio">
         <div class="countryfilter-head">
           <div>
-            <div class="eyebrow">COUNTRY</div>
+            <div class="eyebrow">EXPLORE BY COUNTRY OR RADIO</div>
             <p id="countryselection" class="countryselection">Showing stations from India</p>
           </div>
-          <label class="countrysearch">
-            <span aria-hidden="true">⌕</span>
-            <input id="countrysearch" type="search" placeholder="Search countries" aria-label="Search countries" autocomplete="off">
-          </label>
+          <div class="countrysearches">
+            <label class="countrysearch">
+              <span aria-hidden="true">⌕</span>
+              <input id="countrysearch" type="search" placeholder="Search countries" aria-label="Search countries" autocomplete="off">
+            </label>
+            <label class="countrysearch">
+              <span aria-hidden="true">⌕</span>
+              <input id="radiosearch" type="search" placeholder="Search radio stations" aria-label="Search radio stations worldwide" autocomplete="off" maxlength="100" aria-controls="radiosearchresults" aria-expanded="false">
+            </label>
+          </div>
         </div>
+        <div id="radiosearchresults" class="radio-search-results" role="group" aria-label="Radio station search results" hidden></div>
+        <p id="radiosearchstatus" class="radio-search-status" role="status" hidden></p>
         <div id="countrychips" class="countrychips" role="group" aria-label="Country filters"></div>
         <p id="countryfilterstatus" class="countryfilterstatus" role="status">Loading country filters…</p>
       </section>

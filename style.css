@@ -62,3 +62,12 @@ body.podcast-page header{position:static}
 #mapretry::before{content:"↻";font-size:18px}
 .creator-name{font-size:1.7em;color:var(--text);font-weight:700}
 #podcastsearchform>span,.countrysearch>span{font-size:32px;line-height:1;flex:none}
+.countrysearches{display:flex;gap:8px;width:min(600px,65%);min-width:0}
+.countrysearches .countrysearch{flex:1;width:auto;min-width:0}
+.radio-search-results{display:grid;gap:6px;max-height:300px;overflow-y:auto}
+.radio-search-result{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:10px 12px;background:var(--bg);text-align:left;box-shadow:none}
+.radio-search-result-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.radio-search-result-meta,.radio-search-status{color:var(--muted);font-size:12px}
+.radio-search-status{margin:0}
+@media(max-width:900px){.countryfilter-head{align-items:stretch;flex-direction:column}.countrysearches{width:100%}}
+@media(max-width:600px){.countrysearches{display:grid;grid-template-columns:minmax(0,1fr)}}
