@@ -54,7 +54,7 @@ const startPlayback=playStation;
 playStation=(station,list)=>{const playback=startPlayback(station,list);draw();return playback};
 const stopPlayback=$('stop').onclick;
 $('stop').onclick=event=>{stopPlayback(event);draw()};
-let country=read('worldwave-country','');
+let country=read('worldwave-country','India');
 const countrySelect=$('country');
 const countryMatches=station=>!country||(station.country||'').trim().toLowerCase()===country.trim().toLowerCase();
 const apiWithoutCountryFilter=api;
