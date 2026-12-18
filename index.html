@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101614">
+    <title>Worldwave — Global radio</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#explore">
+        <span class="mark">◉</span> worldwave<span class="period">.</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button data-page="explore" class="active">Explore</button>
+        <button data-page="mood">Mood</button>
+        <button data-page="top">Top</button>
+        <button data-page="favorites">♡ Favourites</button>
+      </nav>
+      <label class="language">
+        <span>◎</span>
+        <select id="language" aria-label="Station language">
+          <option value="">Any language</option>
+        </select>
+      </label>
+    </header>
+    <main>
+      <div class="searchrow">
+        <button id="back" aria-label="Back" hidden>←</button>
+        <form id="searchform">
+          <span>⌕</span>
+          <input
+            id="search"
+            placeholder="Search stations, countries, languages or genres"
+            aria-label="Search radio"
+          >
+          <button type="submit">Search</button>
+        </form>
+        <button id="nearby" class="accent">⌖ Find nearby radios</button>
+      </div>
+      <section id="hero">
+        <div class="intro">
+          <div class="eyebrow"><i></i> THE WORLD, LIVE</div>
+          <h1>Everywhere.<br><em>On air.</em></h1>
+          <p>Spin the globe. Find a frequency. Hear the world in its own voice.</p>
+          <div class="stat">
+            <strong id="stationcount">—</strong>
+            <span>mapped stations</span>
+          </div>
+          <p class="small">Drag to rotate · Scroll to zoom · Tap a glowing station</p>
+        </div>
+        <div class="globearea">
+          <canvas id="globe" aria-label="Interactive radio globe" tabindex="0"></canvas>
+          <div id="maptooltip" class="maptooltip" role="tooltip" hidden>
+            <strong data-tooltip-name></strong>
+            <span data-tooltip-frequency></span>
+            <span data-tooltip-meta></span>
+          </div>
+          <div class="globecontrols">
+            <button id="minus" aria-label="Zoom out">−</button>
+            <button id="plus" aria-label="Zoom in">+</button>
+            <button id="reset" aria-label="Reset globe">↺</button>
+          </div>
+          <div id="globenote" class="mapnote">Connecting to global radio…</div>
+        </div>
+      </section>
+      <section id="moodsection">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">YOUR FREQUENCY</div>
+            <h2>Find your mood</h2>
+          </div>
+        </div>
+        <div id="moods" class="moods"></div>
+      </section>
+      <section id="results">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow" id="resultkicker">TUNED IN WORLDWIDE</div>
+            <h2 id="resulttitle">Top stations</h2>
+          </div>
+          <button id="retry" hidden>↻ Retry</button>
+        </div>
+        <p id="status" role="status">Connecting to radio directory…</p>
+        <div id="stations" class="stations"></div>
+        <button id="more" hidden>Load more</button>
+      </section>
+    </main>
+    <aside id="player" aria-label="Radio player" hidden>
+      <div class="now">
+        <div class="art">◉</div>
+        <div>
+          <strong id="nowname"></strong>
+          <div id="nowmeta" class="small"></div>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="prev" aria-label="Previous station">|◀</button>
+        <button id="play" class="accent" aria-label="Play or pause">▶</button>
+        <button id="next" aria-label="Next station">▶|</button>
+        <button id="savecurrent" aria-label="Save favourite">♡</button>
+        <button id="stop" aria-label="Close player">×</button>
+      </div>
+      <label class="volume">
+        ◖
+        <input id="volume" type="range" min="0" max="1" step=".01" value=".8" aria-label="Volume">
+      </label>
+      <div id="playstatus" role="status"></div>
+    </aside>
+    <footer>
+      Worldwave · Live streams from independent broadcasters · Directory by
+      <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>
+    </footer>
+    <audio id="audio" preload="none"></audio>
+  </body>
+</html>

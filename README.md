@@ -1,2 +1,26 @@
-# worldwave_v1
-Radio everywhere
+# Worldwave
+
+A responsive, ad-free internet radio browser. Plain HTML/CSS/JavaScript, no build step, API keys, accounts, or server required. Includes an interactive canvas globe with public-domain Natural Earth land data, live Radio Browser directory search, browser geolocation, mood matching, language filter, most-clicked stations and device-local favourites. HLS.js is loaded from jsDelivr for HLS streams where native support is absent.
+
+## Run locally
+
+`python3 -m http.server 8000` in this folder, then open http://localhost:8000. Do not open index.html directly as a file; local fetch needs HTTP. Geolocation generally requires localhost or HTTPS.
+
+## Deploy to GitHub and Vercel
+
+1. Create a GitHub repository, e.g. `worldwave-radio`.
+2. Upload the contents of this folder to its root (not the enclosing folder or ZIP).
+3. Commit to the main branch.
+4. In Vercel, choose Add New > Project and import the GitHub repository.
+5. Select Framework Preset Other. Leave Build Command blank and use the repository root as the output directory (or leave default). No environment variables required.
+6. Deploy. Subsequent commits automatically deploy when Git integration is configured.
+
+## Notes
+
+- API: https://docs.radio-browser.info/ . Directory mirrors are tried in sequence. Rankings use directory clicks in the last 24 hours, not measured global listening audience. Mood tags are approximations; selecting a mood attempts to play its top result.
+- Globe includes stations returned with coordinates; overlapping markers are grouped visually and the most popular is selectable. Search also includes stations with no coordinates. Nearby uses straight-line distance to listed coordinates, not terrestrial reception range. Location is used in the browser only, not sent to the API by this app.
+- Hover over a globe marker to see the station name and available details; click it to play. The active station is highlighted in red. FM frequency is shown only when present in the station name because the directory has no separate frequency field.
+- Playback connects directly to broadcaster URLs. HTTP streams are attempted using HTTPS on secure deployments; incompatible, restricted or offline streams may fail. No proxy or restriction bypass is included. Some stations use CORS-restricted HLS streams. Browser autoplay policies may require pressing Play.
+- Directory coverage is not exhaustive. AM/FM stations without internet streams cannot play. Public directory inclusion is not a guarantee of redistribution rights. Review station terms and applicable rights before launching publicly; logos are loaded from station-provided HTTPS URLs. No advertising inserted by this app; stations may broadcast their own ads.
+- Favourites and language preferences are stored in localStorage on the current browser. No cloud sync.
+- Mood artwork is original inline vector art, not generated raster images. Map land data: Natural Earth (public domain), simplified to points.
