@@ -128,7 +128,27 @@ async function searchPodcastCatalog(term){
  }catch(error){if(error.name==='AbortError'||requestId!==podcastRequest)return;$('podcaststatus').textContent=error.message||'Podcast directories are unavailable. Try again.';podcastResults=[];renderPodcastResults()}
 }
 async function addPodcastFeed(feedUrl){try{$('podcaststatus').textContent='Checking public RSS feed…';const feed=await loadPodcastFeed(feedUrl);const podcast={id:feed.feedUrl,title:feed.title,author:feed.author,description:feed.description,feedUrl:feed.feedUrl,image:feed.image,website:feed.link,providers:['Public RSS']};podcastResults=[podcast,...podcastResults.filter(item=>item.feedUrl!==podcast.feedUrl)];podcastShown=Math.max(podcastShown,18);renderPodcastResults();$('podcaststatus').textContent=`Added ${feed.title} · ${feed.episodes.length} playable episodes.`}catch(error){$('podcaststatus').textContent=error.message||'This public RSS feed could not be loaded.'}}
-function setupPodcastUI(){renderPodcastTopicSections();renderPodcastFilters();$('podcastsearchform').onsubmit=event=>{event.preventDefault();searchPodcastCatalog($('podcastsearch').value)};$('podcastfeedform').onsubmit=event=>{event.preventDefault();const url=$('podcastfeedurl').value.trim();if(url)addPodcastFeed(url)};$('podcastdetailback').onclick=closePodcastDetails;$('podcastdetails').addEventListener('close',()=>{const dialog=$('podcastdetails');dialog.hidden=true;if(podcastDetailsController){podcastDetailsController.abort();podcastDetailsController=null}podcastDetailsRequest++});$('podcastdetails').addEventListener('click',event=>{if(event.target===$('podcastdetails'))closePodcastDetails()});$('podcastcountryfilter').onchange=podcastFiltersChanged;$('podcastlanguagefilter').onchange=podcastFiltersChanged;$('podcastmore').onclick=()=>{podcastShown+=18;renderPodcastResults()};$('podcastrewind').onclick=()=>{if(podcastPlayback&&Number.isFinite(audio.currentTime))audio.currentTime=Math.max(0,audio.currentTime-15)};$('podcastforward').onclick=()=>{if(podcastPlayback&&Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,audio.currentTime+15)};$('podcastseek').oninput=event=>{if(podcastPlayback&&Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=audio.duration*(+event.target.value/1000)};$('podcastspeed').onchange=event=>{audio.playbackRate=Number(event.target.value);store('worldwave-podcast-speed',audio.playbackRate)};$('podcasttimer').onchange=event=>{clearTimeout(podcastSleepTimer);const minutes=Number(event.target.value);if(minutes)podcastSleepTimer=setTimeout(()=>{audio.pause();$('playstatus').textContent='Sleep timer ended.';$('podcasttimer').value='0'},minutes*60000)};setupMediaSessionActions()}
+function setupPodcastUI(){
+ renderPodcastTopicSections();renderPodcastFilters();
+ $('podcastsearchform').onsubmit=event=>{event.preventDefault();searchPodcastCatalog($('podcastsearch').value)};
+ $('podcastfeedform').onsubmit=event=>{event.preventDefault();const url=$('podcastfeedurl').value.trim();if(url)addPodcastFeed(url)};
+ $('podcastdetailback').onclick=closePodcastDetails;
+ $('podcastdetails').addEventListener('close',()=>{const dialog=$('podcastdetails');dialog.hidden=true;if(podcastDetailsController){podcastDetailsController.abort();podcastDetailsController=null}podcastDetailsRequest++});
+ $('podcastdetails').addEventListener('click',event=>{if(event.target===$('podcastdetails'))closePodcastDetails()});
+ $('podcastcountryfilter').onchange=podcastFiltersChanged;$('podcastlanguagefilter').onchange=podcastFiltersChanged;
+ $('podcastmore').onclick=()=>{podcastShown+=18;renderPodcastResults()};
+ $('podcastrewind').onclick=()=>{if(podcastPlayback&&Number.isFinite(audio.currentTime))audio.currentTime=Math.max(0,audio.currentTime-15)};
+ $('podcastforward').onclick=()=>{if(podcastPlayback&&Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,audio.currentTime+15)};
+ $('podcastseek').oninput=event=>{if(podcastPlayback&&Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=audio.duration*(+event.target.value/1000)};
+ $('podcastspeed').onchange=event=>{audio.playbackRate=Number(event.target.value);$('podcastspeedvalue').textContent=`${audio.playbackRate}×`;store('worldwave-podcast-speed',audio.playbackRate)};
+ $('podcasttimer').onchange=event=>{
+  clearTimeout(podcastSleepTimer);podcastSleepTimer=0;
+  const minutes=Number(event.target.value);
+  if(minutes)podcastSleepTimer=setTimeout(()=>{podcastSleepTimer=0;audio.pause();$('playstatus').textContent='Sleep timer ended.';$('podcasttimer').value='0';updatePlayer()},minutes*60000);
+  updatePlayer();
+ };
+ setupMediaSessionActions();
+}
 const loadCountriesWithoutPodcastFilters=loadCountries;
 loadCountries=async function(){await loadCountriesWithoutPodcastFilters();invalidateGeography();renderPodcastFilters();if(page==='podcasts')podcastFiltersChanged()};
 const renderWithPodcastLibrary=render;
@@ -137,7 +157,48 @@ $('more').onclick=()=>{shown+=30;render()};
 function setPlayerTitle(text){const title=$('nowname'),copies=title.querySelectorAll('.player-title__copy');for(const copy of copies)copy.textContent=text;requestAnimationFrame(updatePlayerTitleOverflow)}
 function updatePlayerTitleOverflow(){const title=$('nowname'),copy=title.querySelector('.player-title__copy');title.classList.toggle('has-overflow',copy.getBoundingClientRect().width>title.clientWidth+1)}
 window.addEventListener('resize',()=>requestAnimationFrame(updatePlayerTitleOverflow));
-function updatePlayer(){const player=$('player'),art=$('nowart');document.body.classList.toggle('player-visible',Boolean(current||podcastPlayback));if(podcastPlayback){const {podcast,episode}=podcastPlayback;player.classList.add('podcast-playing','podcast-player-layout');setPlayerTitle(episode.title);$('nowmeta').textContent=[podcast.title,podcast.author].filter(Boolean).join(' · ');art.replaceChildren();$('play').textContent=podcastPlayback.autoplayBlocked||audio.paused?'▶':'Ⅱ';$('play').setAttribute('aria-label',audio.paused?'Play podcast':'Pause podcast');$('podcastspeedcontrol').hidden=false;$('podcasttimercontrol').hidden=false;$('podcastcontrols').hidden=false;$('podcastrewind').hidden=false;$('podcastforward').hidden=false;updatePodcastProgress();return}player.classList.remove('podcast-playing','podcast-player-layout');$('podcastspeedcontrol').hidden=true;$('podcasttimercontrol').hidden=true;$('podcastcontrols').hidden=true;$('podcastrewind').hidden=true;$('podcastforward').hidden=true;if(!current)return;setPlayerTitle(current.name);$('nowmeta').textContent=[current.country,current.language,current.codec].filter(Boolean).join(' · ');art.textContent='◉';$('savecurrent').textContent=heart(current)?'♥':'♡';$('savecurrent').setAttribute('aria-label',`${heart(current)?'Remove':'Save'} ${current.name}`);$('play').textContent=audio.paused?'▶':'Ⅱ';$('play').setAttribute('aria-label','Play or pause');$('prev').setAttribute('aria-label','Previous station');$('next').setAttribute('aria-label','Next station')}
+function updatePlayer(){
+ const player=$('player'),art=$('nowart'),playButton=$('play');
+ document.body.classList.toggle('player-visible',Boolean(current||podcastPlayback));
+ document.body.classList.toggle('podcast-player-visible',Boolean(podcastPlayback));
+ if(podcastPlayback){
+  const {podcast,episode}=podcastPlayback;
+  player.classList.add('podcast-playing','podcast-player-layout');
+  setPlayerTitle(episode.title);
+  $('nowmeta').textContent=[podcast.title,podcast.author].filter(Boolean).join(' · ');
+  art.replaceChildren();
+  playButton.innerHTML=audio.paused
+   ?'<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>'
+   :'<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  playButton.setAttribute('aria-label',audio.paused?'Play podcast':'Pause podcast');
+  $('podcastspeedcontrol').hidden=false;
+  $('podcasttimercontrol').hidden=false;
+  $('podcastcontrols').hidden=false;
+  $('podcastrewind').hidden=false;
+  $('podcastforward').hidden=false;
+  $('podcastspeedvalue').textContent=`${audio.playbackRate}×`;
+  $('podcasttimercontrol').classList.toggle('active',Boolean(podcastSleepTimer));
+  $('podcasttimer').setAttribute('aria-label',podcastSleepTimer?'Sleep timer active, open settings':'Sleep timer settings');
+  updatePodcastProgress();
+  return;
+ }
+ player.classList.remove('podcast-playing','podcast-player-layout');
+ $('podcastspeedcontrol').hidden=true;
+ $('podcasttimercontrol').hidden=true;
+ $('podcastcontrols').hidden=true;
+ $('podcastrewind').hidden=true;
+ $('podcastforward').hidden=true;
+ if(!current)return;
+ setPlayerTitle(current.name);
+ $('nowmeta').textContent=[current.country,current.language,current.codec].filter(Boolean).join(' · ');
+ art.textContent='◉';
+ $('savecurrent').textContent=heart(current)?'♥':'♡';
+ $('savecurrent').setAttribute('aria-label',`${heart(current)?'Remove':'Save'} ${current.name}`);
+ playButton.textContent=audio.paused?'▶':'Ⅱ';
+ playButton.setAttribute('aria-label','Play or pause');
+ $('prev').setAttribute('aria-label','Previous station');
+ $('next').setAttribute('aria-label','Next station');
+}
 if('ResizeObserver'in window)new ResizeObserver(()=>document.body.style.setProperty('--player-height',`${$('player').getBoundingClientRect().height}px`)).observe($('player'));
 function clearAudio(){if(hls){hls.destroy();hls=null}audio.pause();audio.removeAttribute('src');audio.load()}
 function clearPlaybackCheck(){clearTimeout(playbackCheck);playbackCheck=0}
@@ -151,7 +212,7 @@ function rightwardGlobeQueue(){const seen=new Set(),stations=[];for(const point 
 async function playStation(s,list=[s],statusMessage='Connecting to live stream…'){if(podcastPlayback)savePodcastPosition(true);podcastPlayback=null;podcastPlaybackRequest++;clearPodcastCheck();const token=++attempt;clearPlaybackCheck();audio.onloadedmetadata=null;clearAudio();stationPlaybackFailed=false;setPlayLoading(true);if(navigator.mediaSession){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}const globeQueue=rightwardGlobeQueue();queue=globeQueue.some(station=>station.stationuuid===s.stationuuid)?globeQueue:list.length?list:[s];current=s;setRadioMediaMetadata(s);$('player').hidden=false;updatePlayer();render();$('playstatus').textContent=statusMessage;let url=s.url_resolved||s.url;if(location.protocol==='https:'&&url.startsWith('http:'))url=url.replace(/^http:/,'https:');try{if((s.hls||/\.m3u8(?:\?|$)/i.test(url))&&window.Hls?.isSupported()&&!audio.canPlayType('application/vnd.apple.mpegurl')){hls=new window.Hls();hls.loadSource(url);hls.attachMedia(audio);hls.on(window.Hls.Events.ERROR,(_,d)=>{if(d.fatal)discardUnavailableStation(s,token,'The station stream failed to load. Audio was reset.')})}else audio.src=url;watchPlayback(s,token);await audio.play();if(token!==attempt)return;api('url/'+encodeURIComponent(s.stationuuid)).catch(()=>{})}catch(e){if(token!==attempt)return;if(e.name==='NotAllowedError'){clearPlaybackCheck();setPlayLoading(false);$('playstatus').textContent='Press play to start listening.'}else discardUnavailableStation(s,token)}updatePlayer()}
 audio.volume=.8;
 $('volume').oninput=e=>audio.volume=+e.target.value;
-audio.onplaying=()=>{clearPlaybackCheck();clearPodcastCheck();setPlayLoading(false);if(navigator.mediaSession)navigator.mediaSession.playbackState='playing';if(podcastPlayback){podcastPlayback.autoplayBlocked=false;$('playstatus').textContent=`Playing · ${podcastPlayback.episode.title}`;updatePlayer()}else if(current){$('playstatus').textContent='● Live radio';updatePlayer()}};
+audio.onplaying=()=>{clearPlaybackCheck();clearPodcastCheck();setPlayLoading(false);if(navigator.mediaSession)navigator.mediaSession.playbackState='playing';if(podcastPlayback){podcastPlayback.autoplayBlocked=false;$('playstatus').textContent='';updatePlayer()}else if(current){$('playstatus').textContent='● Live radio';updatePlayer()}};
 audio.onpause=()=>{clearPlaybackCheck();if(navigator.mediaSession)navigator.mediaSession.playbackState='paused';if(podcastPlayback)savePodcastPosition(true);updatePlayer()};
 audio.onwaiting=()=>{if(podcastPlayback){setPlayLoading(true);$('playstatus').textContent='Buffering podcast episode…';if(!podcastCheck){const token=attempt;podcastCheck=setTimeout(()=>handlePodcastPlaybackFailure(token,'Audio unavailable: the episode stream stopped responding.'),20000)}}else if(current){setPlayLoading(true);$('playstatus').textContent='Buffering live stream…';watchPlayback(current,attempt)}};
 audio.onerror=()=>{if(podcastPlayback)handlePodcastPlaybackFailure(attempt,'Audio unavailable: the publisher stream failed.');else if(current&&audio.getAttribute('src'))discardUnavailableStation(current,attempt)};
