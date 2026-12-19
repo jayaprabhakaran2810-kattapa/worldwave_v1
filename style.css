@@ -137,6 +137,9 @@ header{background:#0E1513f5}
 .vibe-retro{--vibe-bg:#30291F;--vibe-accent:#D8B477;--vibe-border:#443A2C;--vibe-icon-color:#C5A36C;border-color:var(--vibe-border)}
 .vibe-retro .vibe-label{color:#211B13}
 .vibe-retro .vibe-art{color:var(--vibe-icon-color);stroke-width:2.8}
+.vibe-result-card{gap:12px;padding:12px 14px;min-height:76px}
+.vibe-result-card .details strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;overflow-wrap:anywhere}
+.vibe-result-card>button{flex:none}
 /* Selected card */
 .vibe-card.active,.vibe-card.is-active,.vibe-card[aria-pressed="true"]{border-color:var(--vibe-accent)}
 /* Tablet */
