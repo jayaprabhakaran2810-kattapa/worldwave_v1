@@ -18,7 +18,7 @@ For the radio app, run `python3 -m http.server 8000` in this folder and open htt
 ## Podcast search and feeds
 
 - On Vercel, the keyless Apple Podcasts Search and gPodder providers are enabled by default. Search results combine available providers and show which are unavailable.
-- The Podcasts page supports title/topic search and public RSS feed playback. Results are shown as text-first cards with play, episodes, and favourites actions.
+- The Podcasts page has topic recommendations with up to three verified public-RSS episode picks per topic, plus title/topic search. Each pick shows its episode title and duration; All episodes opens the complete feed episode list. Podcast cards are text-first with Play, All episodes, and favourites actions.
 - Optional providers can be enabled in the Vercel project environment settings: set `PODCAST_INDEX_API_KEY` and `PODCAST_INDEX_API_SECRET` for Podcast Index, or `LISTEN_NOTES_API_KEY` for Listen Notes. Keep credentials server-side; never add them to browser code. Redeploy after changing environment variables.
 - Search discovers podcast listings, not a complete searchable index of every episode, transcript, host, or guest. Provider coverage and metadata vary. Spotify, Taddy, Podchaser, and Podsearch integrations are not included.
 - A listing needs a public RSS/Atom feed with a playable enclosure to play episodes. Users can also add a public feed URL directly. Feed retrieval is limited to 3 MB, 100 playable episodes, and public HTTP(S) hosts; local/private hosts and feeds with unsupported XML declarations are rejected. Playback uses the publisher's enclosure URL directly, not Apple preview audio. Publisher outages, browser autoplay rules, CORS, or unsupported stream formats may still prevent playback.

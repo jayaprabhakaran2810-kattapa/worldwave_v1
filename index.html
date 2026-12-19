@@ -86,6 +86,16 @@
           <input id="podcastfeedurl" type="url" placeholder="Add a public RSS feed URL" aria-label="Podcast RSS feed URL">
           <button type="submit">Add feed</button>
         </form>
+        <section id="podcastfeatured" class="podcast-featured" aria-labelledby="podcastfeaturedtitle">
+          <div class="sectionhead">
+            <div>
+              <div class="eyebrow">PODCAST PICKS</div>
+              <h2 id="podcastfeaturedtitle">Explore by topic</h2>
+              <p class="small">Three verified episode picks per topic. Choose All episodes to browse the full feed.</p>
+            </div>
+          </div>
+          <div id="podcasttopicsections"></div>
+        </section>
         <p id="podcaststatus" role="status">Search real podcasts from enabled public directories.</p>
         <div id="podcastproviders" class="small"></div>
         <div id="podcastresults" class="stations"></div>
@@ -93,7 +103,7 @@
         <dialog id="podcastdetails" class="podcast-dialog" aria-labelledby="podcastdetailtitle" hidden>
           <div class="sectionhead">
             <div>
-              <div class="eyebrow">PODCAST EPISODES</div>
+              <div class="eyebrow">ALL EPISODES</div>
               <h2 id="podcastdetailtitle"></h2>
               <p id="podcastdetailmeta"></p>
             </div>
