@@ -34,26 +34,27 @@
       </label>
     </header>
     <main>
-      <section class="countryfilter" aria-label="Search stations by country or radio">
+      <section id="countryfilter" class="countryfilter" aria-label="Search stations by country or radio">
         <div class="countryfilter-head">
           <div>
             <div class="eyebrow">EXPLORE BY COUNTRY OR RADIO</div>
-            <p id="countryselection" class="countryselection">Showing stations from India</p>
+            <p id="countryselection" class="countryselection">Showing stations from all countries</p>
           </div>
           <div class="countrysearches">
             <label class="countrysearch">
               <span aria-hidden="true">⌕</span>
-              <input id="countrysearch" type="search" placeholder="Search countries" aria-label="Search countries" autocomplete="off">
-            </label>
-            <label class="countrysearch">
-              <span aria-hidden="true">⌕</span>
-              <input id="radiosearch" type="search" placeholder="Search radio stations" aria-label="Search radio stations worldwide" autocomplete="off" maxlength="100" aria-controls="radiosearchresults" aria-expanded="false">
+              <input id="radiosearch" type="search" placeholder="Search by country or radio" aria-label="Search by country or radio station" autocomplete="off" maxlength="100" aria-controls="radiosearchresults" aria-expanded="false">
             </label>
           </div>
         </div>
         <div id="radiosearchresults" class="radio-search-results" role="group" aria-label="Radio station search results" hidden></div>
         <p id="radiosearchstatus" class="radio-search-status" role="status" hidden></p>
         <div id="countrychips" class="countrychips" role="group" aria-label="Country filters"></div>
+        <div class="topradiofilter">
+          <div class="eyebrow">MOST PLAYED RADIO</div>
+          <div id="topradiochips" class="countrychips" role="group" aria-label="Most played radio stations"></div>
+          <p id="topradiostatus" class="countryfilterstatus" role="status">Loading popular stations…</p>
+        </div>
         <p id="countryfilterstatus" class="countryfilterstatus" role="status">Loading country filters…</p>
       </section>
       <section id="podcastsection" hidden>
@@ -85,48 +86,6 @@
           <input id="podcastfeedurl" type="url" placeholder="Add a public RSS feed URL" aria-label="Podcast RSS feed URL">
           <button type="submit">Add feed</button>
         </form>
-        <div class="eyebrow">BROWSE CATEGORIES</div>
-        <div id="podcastcategories" class="countrychips" role="group" aria-label="Podcast categories"></div>
-        <button id="podcastcategoriesmore" class="podcast-categories-more" type="button" hidden>Show more categories</button>
-        <section id="podcastfeatured" aria-labelledby="podcastfeaturedtitle">
-          <div class="sectionhead">
-            <div>
-              <div class="eyebrow">PUBLIC RSS PICKS</div>
-              <h2 id="podcastfeaturedtitle">Free podcasts to explore</h2>
-              <p class="small">Shows with playable full episodes in public RSS feeds. Availability is controlled by publishers.</p>
-            </div>
-          </div>
-          <section class="featured-podcast-topic">
-            <h3>Personal development</h3>
-            <p id="featuredpersonalstatus" class="small" role="status">Finding public podcast feeds…</p>
-            <div id="featuredpersonal" class="stations"></div>
-          </section>
-          <section class="featured-podcast-topic">
-            <h3>Business &amp; decision-making</h3>
-            <p id="featuredbusinessstatus" class="small" role="status">Finding public podcast feeds…</p>
-            <div id="featuredbusiness" class="stations"></div>
-          </section>
-          <section class="featured-podcast-topic">
-            <h3>AI discussions</h3>
-            <p id="featuredai-status" class="small" role="status">Finding public podcast feeds…</p>
-            <div id="featuredai" class="stations"></div>
-          </section>
-          <section class="featured-podcast-topic">
-            <h3>News &amp; current affairs</h3>
-            <p id="featurednewsstatus" class="small" role="status">Finding public podcast feeds…</p>
-            <div id="featurednews" class="stations"></div>
-          </section>
-          <section class="featured-podcast-topic">
-            <h3>Science &amp; technology</h3>
-            <p id="featuredscience-status" class="small" role="status">Finding public podcast feeds…</p>
-            <div id="featuredscience" class="stations"></div>
-          </section>
-          <section class="featured-podcast-topic">
-            <h3>Health &amp; wellness</h3>
-            <p id="featuredwellnessstatus" class="small" role="status">Finding public podcast feeds…</p>
-            <div id="featuredwellness" class="stations"></div>
-          </section>
-        </section>
         <p id="podcaststatus" role="status">Search real podcasts from enabled public directories.</p>
         <div id="podcastproviders" class="small"></div>
         <div id="podcastresults" class="stations"></div>
@@ -215,9 +174,9 @@
       </div>
       <div class="transport">
         <button id="prev" aria-label="Previous station">|◀</button>
-        <button id="podcastrewind" aria-label="Rewind 15 seconds" hidden>↶ 15</button>
+        <button id="podcastrewind" aria-label="Rewind 15 seconds" hidden>15 ↶</button>
         <button id="play" class="accent" aria-label="Play or pause">▶</button>
-        <button id="podcastforward" aria-label="Forward 30 seconds" hidden>30 ↷</button>
+        <button id="podcastforward" aria-label="Forward 15 seconds" hidden>15 ↷</button>
         <button id="next" aria-label="Next station">▶|</button>
         <button id="savecurrent" aria-label="Save favourite">♡</button>
       </div>
