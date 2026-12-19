@@ -128,6 +128,7 @@ header{background:#0E1513f5}
 .vibe-label span,.vibe-label::after{display:none}
 /* Category colours */
 .vibe-happy{--vibe-bg:#283527;--vibe-accent:#bdd681}
+.vibe-happy .vibe-art{stroke-width:3.4}
 .vibe-love{--vibe-bg:#38292f;--vibe-accent:#e6a0b6}
 .vibe-focus{--vibe-bg:#213632;--vibe-accent:#8dc5b5}
 .vibe-sleep{--vibe-bg:#252d3c;--vibe-accent:#a0b7e5}
